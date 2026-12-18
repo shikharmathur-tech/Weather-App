@@ -1,0 +1,172 @@
+
+/* 1. Reset default browser styling */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 2. Page layout and background */
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: white;
+    font-family: Arial, sans-serif;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    gap: 25px;
+}
+
+/* 3. Application title */
+
+#app-title {
+    font-size: 42px;
+    color: #38bdf8;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+/* 4. Search container */
+
+.search-container {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    max-width: 400px;
+}
+
+/* 5. City input field */
+
+#city-input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    font-size: 16px;
+    color: white;
+    background-color: #1e293b;
+    border: 1px solid #475569;
+    border-radius: 10px;
+    outline: none;
+}
+
+#city-input::placeholder {
+    color: #94a3b8;
+}
+
+#city-input:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 8px rgba(56, 189, 248, 0.3);
+}
+
+/* 6. Search button */
+
+#search-btn {
+    padding: 14px 22px;
+    background-color: #2563eb;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#search-btn:hover {
+    background-color: #1d4ed8;
+}
+
+#search-btn:active {
+    transform: scale(0.97);
+}
+
+/* 7. Main weather card */
+
+.weather-container {
+    width: 100%;
+    max-width: 400px;
+    padding: 35px;
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 20px;
+    text-align: center;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* 8. City name */
+
+#city-name {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+/* 9. Temperature */
+
+#temperature {
+    font-size: 64px;
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+
+/* 10. Weather description */
+
+#description {
+    font-size: 18px;
+    color: #cbd5e1;
+    text-transform: capitalize;
+    margin-bottom: 25px;
+}
+
+/* 11. Humidity and wind speed */
+
+#humidity,
+#wind-speed {
+    background-color: #334155;
+    padding: 15px;
+    margin-top: 12px;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+/* 12. Mobile responsive design */
+
+@media (max-width: 480px) {
+
+    #app-title {
+        font-size: 34px;
+    }
+
+    .search-container {
+        flex-direction: column;
+    }
+
+    #search-btn {
+        width: 100%;
+    }
+
+    .weather-container {
+        padding: 25px;
+    }
+
+    #temperature {
+        font-size: 52px;
+    }
+
+    #city-name {
+        font-size: 24px;
+    }
+}
+
+#error-message {
+    color: red;
+    font-size: 14px;
+    text-align: center;
+}
