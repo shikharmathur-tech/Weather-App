@@ -6,60 +6,55 @@ const Description = document.getElementById("description");
 const Humidity = document.getElementById("humidity");
 const Wind_speed = document.getElementById("wind-speed");
 
-search_button.addEventListener('click', function() {
-    const city = city_input.value.trim().toLowerCase();
-
-    if (city === "") {
-        para.textContent = "City not found!";
-        return;
-    }
-    const data = weather_data[city];
-    if(data){
-        para.textContent = "";
-        const firstchar = city.charAt(0).toUpperCase();
-        const word = city.slice(1);
-        city_name.textContent = firstchar + word;
-        Temperature.textContent = data.Temperature;
-        Description.textContent = data.Description;
-        Humidity.textContent = "Humidity : " + data.Humidity;
-        Wind_speed.textContent = "Wind Speed : " + data.Wind_speed;
-        city_input.value = "";
-        weather_card.style.display = "block";
-    }
-    else{
-        para.textContent = "City not found!";
-    }
-    console.log(data);
-})
-
-city_input.addEventListener('keydown',function(e){
-    if(e.key === "Enter"){
-        search_button.click();
-    }
-})
-const weather_data = {
-mumbai :{
-    Temperature:"30°C",
-    Description:"Sunny",
-    Humidity:"75%",
-    Wind_speed:"15 km/h"
-},
-
-delhi :{
-    Temperature:"18°C",
-    Description:"Foggy",
-    Humidity:"65%",
-    Wind_speed:"8 km/h"
-},
-
-jaipur:{
-    Temperature:"24°C",
-    Description:"Partly Cloudy",
-    Humidity:"45%",
-    Wind_speed:"12 km/h"
-}
-}
-
 const para = document.querySelector("#error-message");
 const weather_card = document.querySelector(".weather-container");
+
 weather_card.style.display = "none";
+
+search_button.addEventListener('click', function() {
+    const city = city_input.value.trim();
+
+    if (city === "") {
+        para.textContent = "Please enter a city name!";
+        return;
+    }
+
+    para.textContent = "";
+    getweather(city);
+});
+
+city_input.addEventListener('keydown', function(e) {
+    if (e.key === "Enter") {
+        search_button.click();
+    }
+});
+
+function getweather(city) {
+    const url = `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${API_KEY}&units=metric`;
+
+    fetch(url)
+        .then(function(response) {
+            if (!response.ok) {
+                throw new Error("Unable to fetch weather!");
+            }
+
+            return response.json();
+        })
+        .then(function(data) {
+            console.log(data);
+
+            city_name.textContent = data.name;
+            Temperature.textContent = data.main.temp + "°C";
+            Description.textContent = data.weather[0].description;
+            Humidity.textContent = "Humidity : " + data.main.humidity + "%";
+            Wind_speed.textContent = "Wind Speed : " + (data.wind.speed * 3.6) + " km/h";
+
+            para.textContent = "";
+            city_input.value = "";
+            weather_card.style.display = "block";
+        })
+        .catch(function(error) {
+            para.textContent = error.message;
+            weather_card.style.display = "none";
+        });
+}
